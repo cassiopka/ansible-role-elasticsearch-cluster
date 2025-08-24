@@ -1,0 +1,16 @@
+---
+elasticsearch_version: 7.16.3
+elasticsearch_cluster_name: "es-cluster"
+
+# JVM heap size. It's recommended to set Xms and Xmx to the same value.
+elasticsearch_jvm_heap_size: "1g"
+
+elasticsearch_data_path: /var/lib/elasticsearch
+elasticsearch_log_path: /var/log/elasticsearch
+
+elastic_plugins:
+  - { name: "analysis-morphology", url: "https://github.com/nickyat/elasticsearch-analysis-morphology/releases/download/7.16.3/elasticsearch-analysis-morphology-7.16.3.zip" }
+
+# A list of extra IP addresses or hostnames for discovery.seed_hosts.
+# Can be overridden in group_vars/all.yml to add nodes that are not part of the inventory.
+elasticsearch_extra_seed_hosts: []

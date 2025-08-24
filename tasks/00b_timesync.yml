@@ -1,0 +1,29 @@
+---
+- name: Check current time synchronization status
+  ansible.builtin.command: chronyc tracking
+  register: initial_tracking_status
+  changed_when: false
+  failed_when: false # Do not fail if chrony is not yet installed
+
+
+- name: Install chrony and reboot for time synchronization (if necessary)
+  block:
+    - name: Install chrony
+      ansible.builtin.package:
+        name: chrony
+        state: present
+      register: chrony_install_status
+
+    - name: Enable chrony service to start on boot
+      ansible.builtin.service:
+        name: "{{ 'chrony' if ansible_os_family == 'Debian' else 'chronyd' }}"
+        enabled: true
+
+    - name: Reboot host to apply time synchronization
+      ansible.builtin.reboot:
+        msg: "Rebooting to synchronize time with chrony"
+        reboot_timeout: 600 # Ждать до 10 минут
+        post_reboot_delay: 20 # Пауза в 20 секунд после перезагрузки
+      when:
+        - chrony_install_status.changed
+        - molecule_yml is not defined

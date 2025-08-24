@@ -1,0 +1,29 @@
+---
+- name: "Check if plugin {{ item.name }} is already installed"
+  stat:
+    path: "/usr/share/elasticsearch/plugins/{{ item.name }}"
+  register: plugin_dir_stat
+
+- name: "Step 1: Download plugin zip archive for {{ item.name }}"
+  get_url:
+    url: "{{ item.url }}"
+    dest: "/tmp/{{ item.name }}.zip"
+    mode: "0644"
+  when: not plugin_dir_stat.stat.exists
+  register: plugin_download_result
+
+- name: "Step 2: Install plugin {{ item.name }} from local zip file"
+  command: >
+    /usr/share/elasticsearch/bin/elasticsearch-plugin install 
+    file:///tmp/{{ item.name }}.zip
+  args:
+    creates: "/usr/share/elasticsearch/plugins/{{ item.name }}"
+  when: not plugin_dir_stat.stat.exists
+
+  notify: Restart Elasticsearch
+
+- name: "Step 3: Clean up downloaded zip file for {{ item.name }}"
+  ansible.builtin.file:
+    path: "/tmp/{{ item.name }}.zip"
+    state: absent
+  when: plugin_download_result.changed

@@ -1,0 +1,35 @@
+---
+- name: Install required dependencies
+  ansible.builtin.apt:
+    name:
+      - apt-transport-https
+      - gnupg2
+    state: present
+
+- name: Copy local GPG key to the target node
+  ansible.builtin.copy:
+    src: GPG-KEY-elasticsearch
+    dest: /tmp/elastic-key.asc
+    mode: "0644"
+
+- name: Convert and install GPG key
+  ansible.builtin.command: "gpg --dearmor -o {{ elasticsearch_gpg_key_path }} /tmp/elastic-key.asc"
+  args:
+    creates: "{{ elasticsearch_gpg_key_path }}"
+
+- name: Add Elasticsearch repository
+  ansible.builtin.apt_repository:
+    repo: "{{ elasticsearch_repo }}"
+    state: present
+    filename: elastic-7.x
+
+- name: Install specific version of Elasticsearch package
+  ansible.builtin.apt:
+    name: "elasticsearch={{ elasticsearch_version }}"
+    state: present
+    update_cache: true
+
+- name: Clean up temporary GPG key
+  ansible.builtin.file:
+    path: /tmp/elastic-key.asc
+    state: absent

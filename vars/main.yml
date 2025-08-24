@@ -1,0 +1,5 @@
+---
+elasticsearch_gpg_key_path_debian: "/usr/share/keyrings/elasticsearch-keyring.gpg"
+elasticsearch_repo_debian: "deb [signed-by={{ elasticsearch_gpg_key_path_debian }}]  https://mirror.yandex.ru/mirrors/elastic/7/ stable main"
+
+elasticsearch_repo_redhat: "https://mirrors.tuna.tsinghua.edu.cn/elasticstack/7.x/yum/"

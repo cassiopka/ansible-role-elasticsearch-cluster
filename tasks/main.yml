@@ -1,0 +1,22 @@
+---
+- name: "BLOCK | 1. Time Synchronization"
+  ansible.builtin.include_tasks: 00b_timesync.yml
+
+- name: "BLOCK | 2. Install Elasticsearch"
+  ansible.builtin.include_tasks: 01_install.yml
+
+- name: "BLOCK | 3. Configure Elasticsearch"
+  ansible.builtin.include_tasks: 02_configure.yml
+
+- name: "BLOCK | 4. Install Plugins"
+  ansible.builtin.include_tasks: 03_plugins.yml
+  when: elastic_plugins is defined and elastic_plugins | length > 0
+
+- name: "BLOCK | 5. Manage Elasticsearch Service"
+  ansible.builtin.include_tasks: 04_service.yml
+
+- name: "BLOCK | 6. Configure Firewall"
+  ansible.builtin.include_tasks: 05_firewall.yml
+
+- name: Flush handlers to apply changes
+  ansible.builtin.meta: flush_handlers

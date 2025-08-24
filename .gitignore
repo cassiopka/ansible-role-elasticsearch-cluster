@@ -1,0 +1,8 @@
+# Ansible temporary files
+*.retry
+
+# Local development files
+*.log
+
+# Molecule test directory
+/molecule/

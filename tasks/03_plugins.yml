@@ -1,0 +1,4 @@
+---
+- name: Install and configure Elasticsearch plugins
+  ansible.builtin.include_tasks: _install_single_plugin.yml
+  loop: "{{ elastic_plugins }}"

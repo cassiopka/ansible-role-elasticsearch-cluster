@@ -1,0 +1,3 @@
+---
+elasticsearch_gpg_key_path: "/usr/share/keyrings/elasticsearch-keyring.gpg"
+elasticsearch_repo: "deb [signed-by={{ elasticsearch_gpg_key_path }}] https://mirror.yandex.ru/mirrors/elastic/7/ stable main"

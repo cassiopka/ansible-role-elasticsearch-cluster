@@ -1,0 +1,9 @@
+# {{ ansible_managed }}
+#
+# This file is managed by Ansible to set the JVM heap size.
+# It is recommended to set Xms and Xmx to the same value to prevent
+# resizing at runtime. A good starting point is 50% of available RAM,
+# but not more than ~30GB.
+
+-Xms{{ elasticsearch_jvm_heap_size }}
+-Xmx{{ elasticsearch_jvm_heap_size }}

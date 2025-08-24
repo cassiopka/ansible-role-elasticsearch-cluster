@@ -1,0 +1,6 @@
+---
+- name: Enable and start Elasticsearch service
+  service:
+    name: elasticsearch
+    enabled: true
+    state: started

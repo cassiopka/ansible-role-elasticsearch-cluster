@@ -1,0 +1,31 @@
+---
+- name: Copy local GPG key to the target node
+  ansible.builtin.copy:
+    src: GPG-KEY-elasticsearch
+    dest: /tmp/GPG-KEY-elasticsearch
+    mode: "0644"
+
+- name: Import Elasticsearch GPG key from local file
+  ansible.builtin.rpm_key:
+    key: /tmp/GPG-KEY-elasticsearch
+    state: present
+
+- name: Add Elasticsearch repository
+  ansible.builtin.yum_repository:
+    name: elasticsearch-7.x
+    description: Elasticsearch repository for 7.x packages
+    baseurl: "{{ elasticsearch_repo }}"
+    gpgcheck: yes
+    gpgkey: "file:///tmp/GPG-KEY-elasticsearch"
+    enabled: yes
+
+- name: Install specific version of Elasticsearch package
+  ansible.builtin.dnf:
+    name: "elasticsearch-{{ elasticsearch_version }}"
+    state: present
+    update_cache: true
+
+- name: Clean up temporary GPG key
+  ansible.builtin.file:
+    path: /tmp/GPG-KEY-elasticsearch
+    state: absent

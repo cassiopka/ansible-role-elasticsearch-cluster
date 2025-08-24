@@ -1,0 +1,12 @@
+# roles/elasticsearch/tasks/01_install.yml
+---
+- name: Include OS-specific variables
+  ansible.builtin.include_vars: "{{ ansible_os_family }}.yml"
+
+- name: Install Elasticsearch for Debian family
+  ansible.builtin.include_tasks: install-debian.yml
+  when: ansible_os_family == "Debian" or ansible_os_family == "Astra Linux"
+
+- name: Install Elasticsearch for RedHat family
+  ansible.builtin.include_tasks: install-redhat.yml
+  when: ansible_os_family == "RedHat" or ansible_os_family == "RED"
